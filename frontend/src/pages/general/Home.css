@@ -1,0 +1,410 @@
+/* Video Feed Container */
+.video-feed-container {
+  height: 100vh;
+  width: 100vw;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  background: #000;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Individual Video Item */
+.video-item {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+/* Video Player */
+.video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  background: #000;
+  outline: none;
+  border: none;
+}
+
+.video-player:focus,
+.video-player:active,
+.video-player:focus-visible {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* Remove all video control highlights */
+video::-webkit-media-controls,
+video::-webkit-media-controls-panel,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-play-button {
+  outline: none;
+  border: none;
+}
+
+/* Remove tap highlights on mobile */
+.video-player,
+.video-item,
+.video-feed-container {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Video Overlay */
+.video-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+  padding: 20px;
+  z-index: 10;
+}
+
+.video-content {
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+/* Video Description */
+.video-description {
+  color: white;
+  font-size: 16px;
+  line-height: 1.4;
+  margin-bottom: 16px;
+  overflow: hidden;
+  height: 44px; /* 2 lines * 22px line height */
+}
+
+/* Visit Store Button */
+.visit-store-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  max-width: 200px;
+}
+
+.visit-store-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Play/Pause Indicator */
+.play-pause-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -40px;
+  margin-left: -40px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.play-icon {
+  color: white;
+  font-size: 24px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .video-overlay {
+    padding: 16px;
+  }
+  
+  .video-description {
+    font-size: 14px;
+    height: 30px;
+  }
+  
+  .visit-store-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    margin-left: 10
+  }
+  
+  .play-pause-indicator {
+    width: 60px;
+    height: 60px;
+    margin-top: -30px;
+    margin-left: -30px;
+  }
+  
+  .play-icon {
+    font-size: 20px;
+  }
+}
+
+/* Video Error Fallback */
+.video-error-fallback {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #667eea;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  z-index: 5;
+}
+
+.error-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.video-error-fallback p {
+  font-size: 18px;
+  margin: 0;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 0;
+  z-index: 30;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.nav-item:hover {
+  transform: scale(1.1);
+}
+
+.nav-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-item span {
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.nav-item .count {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+/* Mobile Responsive for Bottom Nav */
+@media (max-width: 768px) {
+  .bottom-nav {
+    right: 15px;
+    gap: 15px;
+    padding: 15px 0;
+  }
+  
+  .nav-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+  
+  .nav-item span {
+    font-size: 11px;
+  }
+  
+  .nav-item .count {
+    font-size: 9px;
+  }
+}
+
+/* Basic reset */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: auto;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+.floating-buttons {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 20;
+}
+
+.arrow-button {
+  position: absolute;
+  top: 20px;      /* distance from top */
+  left: 20px;     /* distance from left */
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  z-index: 30; /* ensure it's above video */
+}
+
+.arrow-button:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+
+.action-btn {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  font-size: 24px;
+  color: #fff; /* default inactive */
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn:focus,
+.action-btn:active {
+  background: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
+/* Liked state turns heart red */
+.like-btn.liked {
+  color: #e0245e; /* Instagram red */
+}
+
+/* Animation keyframes */
+@keyframes pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.4); }
+  60%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/* Trigger animation */
+.like-btn.animate {
+  animation: pop 0.5s ease;
+}
+
+
+.like-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.like-count {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  color: #fff; /* or red if you want */
+  margin-top: 2px;
+  line-height:1;
+}
+
+.save-container {
+  display: flex;
+  flex-direction: column;   /* stack icon and count vertically */
+  align-items: center;      /* center horizontally */
+  gap: 2px;                 /* small space between icon and number */
+}
+.save-btn {
+  background: none !important;   /* no background */
+  border: none !important;       /* no border */
+  outline: none !important;      /* no outline */
+  box-shadow: none !important;   /* no shadow */
+  cursor: pointer;
+  font-size: 24px;
+  color: #fff;                   /* default inactive color */
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* remove blue highlight when pressing or focusing */
+.save-btn:focus,
+.save-btn:active {
+  background: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* when saved, make it red */
+.save-btn.saved {
+  color: #e0245e;
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Apply animation when .animate class is added */
+.save-btn.animate {
+  animation: pop 0.5s ease;
+}
+
+.save-count {
+  font-size: 14px;
+  text-align: center;
+  margin-top: 2px;
+  color: white;
+}
