@@ -12,7 +12,7 @@ async function registerUser(req, res) {
     })
     if(isuseralreadyexists){
         return res.status(400).json({
-            mesage:"User Already Exists"
+            message: "User Already Exists"
         })
     }
 
@@ -27,9 +27,10 @@ async function registerUser(req, res) {
 
     const token = jwt.sign({
         id: user._id,
-    },process.env.JWT_SECRET)
+    }, process.env.JWT_SECRET)
 
-    res.cookie("token", token)
+    // Set cookie with dev-friendly options so browser sends it on localhost
+    res.cookie("token", token, { httpOnly: true, sameSite: 'lax' })
 
     res.status(201).json({
         message: "User Registered Successfully",
@@ -64,9 +65,9 @@ async function loginUser(req, res) {
         
         const token = jwt.sign({
             id: user._id,
-        },process.env.JWT_SECRET)
+        }, process.env.JWT_SECRET)
 
-        res.cookie("token", token)
+        res.cookie("token", token, { httpOnly: true, sameSite: 'lax' })
         res.status(200).json({
             message: "User Logged In Successfully",
             user:{
@@ -150,7 +151,7 @@ async function registerfoodpartner(req, res) {
     });
 
     const token = jwt.sign({ id: foodpartner._id }, process.env.JWT_SECRET);
-    res.cookie("token", token);
+    res.cookie("token", token, { httpOnly: true, sameSite: 'lax' });
 
     res.status(201).json({
       message: "Account Registered Successfully",
@@ -192,8 +193,8 @@ async function loginfoodpartner(req, res) {
     }
     const token = jwt.sign({
         id: foodpartner._id,
-    },process.env.JWT_SECRET)
-    res.cookie("token", token)
+    }, process.env.JWT_SECRET)
+    res.cookie("token", token, { httpOnly: true, sameSite: 'lax' })
     res.status(200).json({
         message: "Food Partner Logged In Successfully",
         foodpartner:{

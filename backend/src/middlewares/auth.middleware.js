@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken');
 async function authfoodpartnermiddleware(req, res, next) {
 
     const token = req.cookies.token;
+    console.log('authfoodpartnermiddleware - cookies:', req.cookies);
     if(!token) {
         return res.status(401).json({
             message: "Please Login First"
@@ -14,10 +15,12 @@ async function authfoodpartnermiddleware(req, res, next) {
     try{
 
         const decoded = jwt.verify(token, process.env.JWT_SECRET)
+        console.log('authfoodpartnermiddleware - decoded:', decoded);
 
         const foodpartner = await foodpartnermodel.findById(decoded.id)
 
         req.foodpartner = foodpartner;
+        console.log('authfoodpartnermiddleware - foodpartner:', !!foodpartner);
         next()
 
     }catch(err) {
@@ -29,6 +32,7 @@ async function authfoodpartnermiddleware(req, res, next) {
 
 async function authusermiddleware(req, res, next) {
     const token = req.cookies.token;
+    console.log('authusermiddleware - cookies:', req.cookies);
     if(!token) {
         return res.status(401).json({
             message:"please login first"
@@ -36,7 +40,9 @@ async function authusermiddleware(req, res, next) {
     }
     try{
         const decoded = jwt.verify(token, process.env.JWT_SECRET)
+        console.log('authusermiddleware - decoded:', decoded);
         const user = await usermodel.findById(decoded.id)
+        console.log('authusermiddleware - user found:', !!user);
         req.user = user;
         next()
     }catch(err){
