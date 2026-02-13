@@ -63,7 +63,7 @@ const CreateFood = () => {
     })
 
     console.log(response.data);
-    navigate("/");
+    navigate("/home");
   };
 
   return (

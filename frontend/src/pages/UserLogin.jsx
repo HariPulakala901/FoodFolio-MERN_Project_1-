@@ -20,7 +20,7 @@ function UserLogin() {
       withCredentials: true
     })
     console.log(response.data);
-    navigate("/")
+    navigate("/home")
   }catch (error) {
     if (error.response && error.response.data) {
       alert(error.response.data.message); // shows "Invalid email or Password"

@@ -175,89 +175,113 @@ const Home = () => {
 
 
   return (
-    <div className="video-feed-container" ref={containerRef}>
-      
-  {videos.map((video, index) => (
-    <div key={video._id} className="video-item">
-      <button className="arrow-button" onClick={() => navigate(-1)}><FaArrowLeft /></button>
-      <video
-        ref={el => videoRefs.current[index] = el}
-        className="video-player"
-        src={video.video}
-        loop
-        muted
-        autoPlay={index === 0}
-        onClick={handleVideoClick}
-        playsInline
-        onError={() => handleVideoError(video._id)}
-        onLoadedData={() => handleVideoLoad(video._id)}
-        onCanPlay={() => handleVideoLoad(video._id)}
-      />
-      
+  <div className="video-feed-container" ref={containerRef}>
 
-      {videoErrors[video._id] && (
-        <div className="video-error-fallback">
-          <div className="error-icon">📹</div>
-          <p>Video unavailable</p>
-        </div>
-      )}
+    {/* ✅ EMPTY STATE (shown when no videos exist) */}
+  {videos.length === 0 && (
+      <div
+        style={{
+          color: "white",
+          textAlign: "center",
+          marginTop: "40vh",
+          opacity: 0.8
+        }}
+      >
+        <h2>No food videos yet 🍽️</h2>
+        <p>Ask a food partner to upload one</p>
+      </div>
+    )}
 
-      <div className="video-overlay">
-        <div className="video-content">
-          <div className="video-description">
-            {truncateDescription(video.description)}
+    {/* ✅ VIDEO FEED */}
+    {videos.map((video, index) => (
+      <div key={video._id} className="video-item">
+        <button className="arrow-button" onClick={() => navigate(-1)}>
+          <FaArrowLeft />
+        </button>
+
+        <video
+          ref={el => videoRefs.current[index] = el}
+          className="video-player"
+          src={video.video}
+          loop
+          muted
+          autoPlay={index === 0}
+          onClick={handleVideoClick}
+          playsInline
+          onError={() => handleVideoError(video._id)}
+          onLoadedData={() => handleVideoLoad(video._id)}
+          onCanPlay={() => handleVideoLoad(video._id)}
+        />
+
+        {videoErrors[video._id] && (
+          <div className="video-error-fallback">
+            <div className="error-icon">📹</div>
+            <p>Video unavailable</p>
           </div>
-          <button 
-            className="visit-store-btn"
-            onClick={() => handleVisitStore(video.foodpartner._id)}
-          >
-            Visit Store
-          </button>
+        )}
+
+        <div className="video-overlay">
+          <div className="video-content">
+            <div className="video-description">
+              {truncateDescription(video.description)}
+            </div>
+            <button
+              className="visit-store-btn"
+              onClick={() => handleVisitStore(video.foodpartner?._id)}
+            >
+              Visit Store
+            </button>
+          </div>
         </div>
+
+        <div className="floating-buttons">
+          <div className="like-container">
+            <button
+              className={`action-btn like-btn ${
+                likedVideos[video._id] ? "liked" : ""
+              } ${likeAnimation ? "animate" : ""}`}
+              onClick={() => handleLikeClick(video._id)}
+            >
+              <FaHeart />
+            </button>
+            <span className="like-count">
+              {likesCount[video._id] || 0}
+            </span>
+          </div>
+
+          <button className="action-btn">
+            <FaRegCommentDots />
+          </button>
+
+          <button className="action-btn">
+            <FaShare />
+          </button>
+
+          <div className="save-container">
+            <button
+              className={`action-btn save-btn ${
+                savedVideos[video._id] ? "saved" : ""
+              } ${saveAnimation ? "animate" : ""}`}
+              onClick={() => handleSaveClick(video._id)}
+            >
+              <FaBookmark />
+            </button>
+            <span className="save-count">
+              {savesCount[video._id] || 0}
+            </span>
+          </div>
+        </div>
+
+        {!isPlaying && currentVideoIndex === index && (
+          <div className="play-pause-indicator" onClick={handleVideoClick}>
+            <div className="play-icon">▶</div>
+          </div>
+        )}
       </div>
+    ))}
 
-      {/* 🔽 Floating Buttons for this video 🔽 */}
-      
-      <div className="floating-buttons">
-        {/* <button className="action-btn" onClick={handleHomeClick}><FaHome /></button> */}
-
-        
-        <div className="like-container">
-          <button 
-            className={`action-btn like-btn ${likedVideos[video._id] ? 'liked' : ''} ${likeAnimation ? 'animate' : ''}`} 
-            onClick={() => handleLikeClick(video._id)}
-          >
-            <FaHeart />
-          </button>
-          <span className="like-count">{likesCount[video._id] || 0}</span>
-        </div>
-
-
-        <button className="action-btn"><FaRegCommentDots /></button>
-        <button className="action-btn"><FaShare /></button>
-        
-        <div className="save-container">
-          <button 
-            className={`action-btn save-btn ${savedVideos[video._id] ? 'saved' : ''} ${saveAnimation ? 'animate' : ''}`} 
-            onClick={() => handleSaveClick(video._id)}
-          >
-            <FaBookmark />
-          </button>
-          <span className="save-count">{savesCount[video._id] || 0}</span>
-        </div>
-      </div>
-
-      {!isPlaying && currentVideoIndex === index && (
-        <div className="play-pause-indicator" onClick={handleVideoClick}>
-          <div className="play-icon">▶</div>
-        </div>
-      )}
-    </div>
-  ))}
   </div>
-
-
-  )
+  );
 }
 
 export default Home

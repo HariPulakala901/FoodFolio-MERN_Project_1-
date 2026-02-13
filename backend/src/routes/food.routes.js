@@ -16,7 +16,7 @@ router.post('/',authmiddleware.authfoodpartnermiddleware,upload.single("video"),
 
 
 /*GET /api/food/ [protected] */
-router.get("/", authmiddleware.authusermiddleware, foodcontroller.getfooditems)
+router.get("/", foodcontroller.getfooditems)
 
 
 router.post('/like', authmiddleware.authusermiddleware, foodcontroller.likefood);

@@ -11,8 +11,22 @@ const WhooseRegister = () => {
           <p className="auth.subtitle">Pick how you want to join the platform</p>
         </header>
 
-        <div style={{display:'flex', flexDirection:'column', gap:'16px'}}>
-          <Link to="/user/register" className="auth-subtitle"></Link>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <Link to="/user/register" className="auth-subtitle">
+            Register as User
+          </Link>
+
+          <Link to="/food-partner/register" className="auth-subtitle">
+            Register as Food Partner
+          </Link>
+
+          <Link to="/user/login" className="auth-subtitle">
+            Login as User
+          </Link>
+
+          <Link to="/food-partner/login" className="auth-subtitle">
+            Login as Food Partner
+          </Link>
         </div>
       </div>
     </div>
